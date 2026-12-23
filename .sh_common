@@ -26,6 +26,12 @@ test alias keygen >/dev/null 2>&1 || alias keygen='ssh-keygen -b 7168 -t rsa'
 test alias nerdfont >/dev/null 2>&1 || alias nerdfont='bash -c  "$(curl -fsSL https://raw.githubusercontent.com/officialrajdeepsingh/nerd-fonts-installer/main/install.sh)"'
 test alias emacs >/dev/null 2>&1 || alias emacs='emacs -nw'
 
+export TODOTXT_DEFAULT_ACTION=ls
+export TODOTXT_SORT_COMMAND='env LC_COLLATE=C sort -k 2,2 -k 1,1n'
+test alias t >/dev/null 2>&1 || alias t='todo.sh'
+
+test alias today >/dev/null 2>&1 || alias today='vim +Calendar'
+
 # hledger
 if command -v hledger >/dev/null 2>&1; then
     JOURNAL_LOC=$HOME/moria
@@ -93,10 +99,6 @@ test alias claude-dev >/dev/null 2>&1 || alias claude-dev='claude --system-promp
 test alias claude-review >/dev/null 2>&1 || alias claude-review='claude --system-prompt "$(cat ~/.claude/contexts/review.md)"'
 # Research/exploration mode
 test alias claude-research >/dev/null 2>&1 || alias claude-research='claude --system-prompt "$(cat ~/.claude/contexts/research.md)"'
-
-export TODOTXT_DEFAULT_ACTION=ls
-export TODOTXT_SORT_COMMAND='env LC_COLLATE=C sort -k 2,2 -k 1,1n'
-test alias t >/dev/null 2>&1 || alias t='todo.sh'
 
 # ai-memory (envs sensíveis estão dentro da pasta ~/.exports)
 export AI_MEMORY_AUTH__ROOT_NAME=root
